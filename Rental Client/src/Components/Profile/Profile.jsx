@@ -3,18 +3,21 @@ import { AuthContext } from '../../Provider/AuthProvider';
 import { useNavigate } from 'react-router';
 import SavedData from './SavedData';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../Utilities/api';
 
 const Profile = () => {
     const { User, setUser, updateUser, LogIn } = useContext(AuthContext);
     const [error, setError] = useState("");
     const [logedinUser, setLogedinUser] = useState(null);
     useEffect(() => {
-        fetch('http://localhost:3000/users')
+        if (!API_BASE_URL || !User?.email) return;
+
+        fetch(`${API_BASE_URL}/users`)
             .then(res => res.json())
             .then(data => {
                 setLogedinUser(data.find(single => single.email == User.email));
             })
-    }, [User.email]);
+    }, [User?.email]);
     const navigate = useNavigate();
     const handleUpdateProfile = (e) => {
         e.preventDefault();
@@ -31,7 +34,7 @@ const Profile = () => {
             if (result.isConfirmed) {
                 LogIn(User.email, usersData.confirmPassword)
                     .then(result => {
-                        fetch(`http://localhost:3000/users/${logedinUser._id}`, {
+                        fetch(`${API_BASE_URL}/users/${logedinUser._id}`, {
                             method: 'PUT',
                             headers: {
                                 'content-type': 'application/json'

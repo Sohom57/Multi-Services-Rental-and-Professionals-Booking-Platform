@@ -2,6 +2,7 @@ import React, { Suspense, use, useContext, useState } from 'react';
 import { FaFacebook, FaGithub, FaGoogle } from 'react-icons/fa';
 import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../../Provider/AuthProvider';
+import { API_BASE_URL } from '../../Utilities/api';
 
 const Login = () => {
     const [isSignUp, setIsSignUp] = useState(false);
@@ -30,17 +31,19 @@ const Login = () => {
         
         const formData = new FormData(form);
         const usersData = Object.fromEntries(formData.entries());
-        fetch('http://localhost:3000/users',{
-            method: 'POST',
-            headers: {
-                'content-type':'application/json'
-            },
-            body: JSON.stringify(usersData)
-        })
-        .then(res => res.json())
-        .then (data => {
-            console.log(data);
-        })
+        if (API_BASE_URL) {
+            fetch(`${API_BASE_URL}/users`,{
+                method: 'POST',
+                headers: {
+                    'content-type':'application/json'
+                },
+                body: JSON.stringify(usersData)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    console.log(data);
+                });
+        }
         const validationMsg = validatePassword(password);
         if (validationMsg) {
             setError(validationMsg);

@@ -4,6 +4,7 @@ import DoctorsProfileDetails from './DoctorsProfileDetails/DoctorsProfileDetails
 import Swal from 'sweetalert2';
 import { MdOutlineDeleteForever } from 'react-icons/md';
 import { AuthContext } from '../Provider/AuthProvider';
+import { API_BASE_URL } from '../Utilities/api';
 
 const DoctorsCard = ({ professionalData }) => {
     const { User } = useContext(AuthContext);
@@ -20,7 +21,7 @@ const DoctorsCard = ({ professionalData }) => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/professionalsData/${professionalData._id}`, {
+                fetch(`${API_BASE_URL}/professionalsData/${professionalData._id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())

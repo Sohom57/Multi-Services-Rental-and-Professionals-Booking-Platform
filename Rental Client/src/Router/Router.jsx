@@ -11,6 +11,7 @@ import Profile from "../Components/Profile/Profile";
 import Post from "../Components/Post/Post";
 import Professional from "../Components/Post/Professional";
 import Rental from "../Components/Post/Rental";
+import { loadProfessional, loadProfessionals } from "../Utilities/professionals";
 
 const router = createBrowserRouter([
     {
@@ -24,7 +25,7 @@ const router = createBrowserRouter([
                 hydrateFallbackElement: <div className="w-full h-[500px] flex justify-center items-center">
                     <span className="loading loading-bars loading-xl"></span>
                 </div>,
-                loader: () => fetch('http://localhost:3000/professionalsData')
+                loader: loadProfessionals
             },
             {
                 path: '/Profile',
@@ -44,7 +45,7 @@ const router = createBrowserRouter([
                 hydrateFallbackElement: <div className="w-full h-[500px] flex justify-center items-center">
                     <span className="loading loading-bars loading-xl"></span>
                 </div>,
-                loader: () => fetch('/QueAns.JSON')
+                loader: () => fetch(`${import.meta.env.BASE_URL}QueAns.JSON`)
             },
             {
                 path: '/professionalsData/:id',
@@ -52,7 +53,7 @@ const router = createBrowserRouter([
                 hydrateFallbackElement: <div className="w-full h-[500px] flex justify-center items-center">
                     <span className="loading loading-bars loading-xl"></span>
                 </div>,
-                loader: ({params}) => fetch(`http://localhost:3000/professionalsData/${params.id}`)
+                loader: ({params}) => loadProfessional(params.id)
             },
             {
                 path: '/Posts',
@@ -75,6 +76,8 @@ const router = createBrowserRouter([
         Component: Login
     }
 
-])
+], {
+    basename: import.meta.env.BASE_URL,
+})
 
 export default router;

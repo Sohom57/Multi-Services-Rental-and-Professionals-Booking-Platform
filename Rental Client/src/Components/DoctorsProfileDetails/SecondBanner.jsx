@@ -4,6 +4,7 @@ import { MdOutlineDeleteForever } from 'react-icons/md';
 import { AuthContext } from '../../Provider/AuthProvider';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router';
+import { API_BASE_URL } from '../../Utilities/api';
 
 const SecondBanner = ({ professionalData }) => {
     const { User } = useContext(AuthContext);
@@ -20,7 +21,7 @@ const SecondBanner = ({ professionalData }) => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/professionalsData/${professionalData._id}`,{
+                fetch(`${API_BASE_URL}/professionalsData/${professionalData._id}`,{
                     method: 'DELETE'
                 })
                     .then(res => res.json())
@@ -88,7 +89,9 @@ const SecondBanner = ({ professionalData }) => {
                             <span className='pjsm text-[#14141486]'>(incl. Vat)</span>
                             <span className='pjssb text-[#176AE5]'>Per {professionalData.feeBasis}</span>
                         </p>
-                        <MdOutlineDeleteForever onClick={handleDelete} className='cursor-pointer' size={45} />
+                        {API_BASE_URL && (
+                            <MdOutlineDeleteForever onClick={handleDelete} className='cursor-pointer' size={45} />
+                        )}
                     </div>
                 </div>
             </section>

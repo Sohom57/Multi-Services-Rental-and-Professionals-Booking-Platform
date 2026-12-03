@@ -7,13 +7,14 @@ import { AuthContext } from '../Provider/AuthProvider';
 import { FaUserCircle } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import Profile from './Profile/Profile';
+import { API_BASE_URL } from '../Utilities/api';
 
 const NavBar = () => {
     const { User, LogOut } = use(AuthContext);
     const [logedinUser, setLogedinUser] = useState(null);
     useEffect(() => {
-        if (User?.email) {
-            fetch('http://localhost:3000/users')
+        if (User?.email && API_BASE_URL) {
+            fetch(`${API_BASE_URL}/users`)
                 .then(res => res.json())
                 .then(data => {
                     const foundUser = data.find(singleUser => singleUser.email === User.email);

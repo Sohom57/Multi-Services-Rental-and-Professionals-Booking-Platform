@@ -1,6 +1,7 @@
 import React, { use, useState } from 'react';
 import { AuthContext } from '../../Provider/AuthProvider';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../Utilities/api';
 
 const Professional = () => {
     const { User, LogIn } = use(AuthContext);
@@ -22,7 +23,7 @@ const Professional = () => {
                 if (User.email == professionalsData.email && professionalsData.role == "Professional-rental") {
                     LogIn(User.email, professionalsData.confirmPassword)
                         .then(result => {
-                            fetch('http://localhost:3000/professionals', {
+                            fetch(`${API_BASE_URL}/professionals`, {
                                 method: 'POST',
                                 headers: {
                                     'content-type': 'application/json'

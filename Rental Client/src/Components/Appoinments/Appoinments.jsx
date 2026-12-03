@@ -3,12 +3,18 @@ import EachAppoinment from './EachAppoinment';
 import { getData } from '../../Utilities/LocalStorage';
 import { Link } from 'react-router';
 import { useEffect, useState } from 'react';
+import { API_BASE_URL } from '../../Utilities/api';
 
 
 const Appoinments = () => {
     const [bookedItems, setBookedItems] = useState(null);
     useEffect(() => {
-        fetch('http://localhost:3000/bookedItems')
+        if (!API_BASE_URL) {
+            setBookedItems([]);
+            return;
+        }
+
+        fetch(`${API_BASE_URL}/bookedItems`)
             .then(res => res.json())
             .then(data => {
                 setBookedItems(data);

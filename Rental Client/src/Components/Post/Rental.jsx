@@ -1,6 +1,7 @@
 import React, { use } from 'react';
 import { AuthContext } from '../../Provider/AuthProvider';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../Utilities/api';
 
 const Rental = () => {
     const { User, LogIn } = use(AuthContext);
@@ -21,7 +22,7 @@ const Rental = () => {
             if (result.isConfirmed) {
                 LogIn(User.email, rentalProductsData.confirmPassword)
                     .then(result => {
-                        fetch('http://localhost:3000/rentalProducts', {
+                        fetch(`${API_BASE_URL}/rentalProducts`, {
                             method: 'POST',
                             headers: {
                                 'content-type': 'application/json'

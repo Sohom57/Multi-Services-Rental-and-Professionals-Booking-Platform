@@ -1,12 +1,18 @@
-# React + Vite
+# Lagbe? — Rental & Booking Services
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This React/Vite client is deployed to GitHub Pages from the repository's `main` branch by `.github/workflows/static.yml`. The workflow installs this folder's dependencies, builds the site with the repository Pages URL as its base path, and publishes the generated `dist` directory.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```sh
+npm ci
+npm run dev
+```
 
-## Expanding the ESLint configuration
+The local app uses the API at `http://localhost:3000`. Start the server in `../Rental Server` as well if you need account, booking, or listing features.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## GitHub Pages
+
+In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. Each push to `main` will build and deploy the `Rental Client` app. The homepage, professionals catalogue, profiles, and FAQ are available without a backend; the professionals catalogue uses `public/DoctorsData.JSON` in this mode.
+
+To enable API-backed features on the live site, deploy the server separately and add a repository Actions variable named `VITE_API_URL` containing its base URL (for example, `https://api.example.com`). The Pages workflow passes that variable to the Vite build. GitHub Pages only hosts the frontend; it does not run the Express server or MongoDB.

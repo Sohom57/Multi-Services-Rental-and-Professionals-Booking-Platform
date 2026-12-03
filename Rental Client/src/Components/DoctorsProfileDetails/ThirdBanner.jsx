@@ -5,18 +5,21 @@ import { toast } from 'react-toastify';
 import { AuthContext } from '../../Provider/AuthProvider';
 import Appoinments from '../Appoinments/Appoinments';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../Utilities/api';
 
 const ThirdBanner = ({ professionalData }) => {
     const { User } = useContext(AuthContext);
     const [bookedItems, setBookedItems] = useState(null);
     const navigate = useNavigate();
     useEffect(() => {
-        fetch('http://localhost:3000/bookedItems')
+        if (!User?.email) return;
+
+        fetch(`${API_BASE_URL}/bookedItems`)
             .then(res => res.json())
             .then(data => {
                 setBookedItems(data.find(single => single?.email == User.email));
             })
-    }, [User.email]);
+    }, [User?.email]);
     console.log(bookedItems)
     // const GetItems = getData();
     // const flag = GetItems.find((singleElement) => singleElement.id == professionalData.id);
@@ -34,7 +37,7 @@ const ThirdBanner = ({ professionalData }) => {
             if (result.isConfirmed) {
                 window.scrollTo(0, 0)
                 toast.success(`Order Booked for ${professionalData.name} successfully`)
-                fetch('http://localhost:3000/bookedItems', {
+                fetch(`${API_BASE_URL}/bookedItems`, {
                     method: 'POST',
                     headers: {
                         'content-type': 'application/json'
